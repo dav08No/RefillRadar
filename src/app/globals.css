@@ -1,26 +1,150 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   RefillRadar Design Tokens – Quelle der Wahrheit. Siehe DESIGN.md.
+   Konzept: ruhige, kühle Neutraltöne; ein tiefes «Signalblau» als Marke;
+   die Ampel ist die einzige laute Farbe und immer mit Form + Text gepaart.
+   ========================================================================== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  color-scheme: light;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Flächen & Text */
+  --rr-bg: #f2f4f7;
+  --rr-surface: #ffffff;
+  --rr-surface-2: #e8ebf1;
+  --rr-ink: #10172a;
+  --rr-ink-2: #4b5468;
+  --rr-line: #d5dae3;
+
+  /* Marke */
+  --rr-accent: #2440b8;
+  --rr-accent-ink: #ffffff;
+  --rr-accent-soft: #e4e9fb;
+
+  /* Ampel: Text auf Hintergrund (Kontrast >= 4.5:1) und Füllfarbe für Balken */
+  --rr-low: #b42318;
+  --rr-low-bg: #fdecea;
+  --rr-low-fill: #d92d20;
+  --rr-warn: #7a4300;
+  --rr-warn-bg: #fff2d1;
+  --rr-warn-fill: #e8a317;
+  --rr-ok: #136b3a;
+  --rr-ok-bg: #e2f3e8;
+  --rr-ok-fill: #1f9d55;
+  --rr-idle: #4b5468;
+  --rr-idle-bg: #e8ebf1;
+  --rr-idle-fill: #9aa3b5;
+
+  --rr-shadow: 0 1px 2px rgb(16 23 42 / 0.06), 0 4px 16px rgb(16 23 42 / 0.05);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    color-scheme: dark;
+    --rr-bg: #0b0f17;
+    --rr-surface: #141a25;
+    --rr-surface-2: #1d2431;
+    --rr-ink: #edf0f6;
+    --rr-ink-2: #a7afbf;
+    --rr-line: #2a3242;
+    --rr-accent: #93a8ff;
+    --rr-accent-ink: #0b0f17;
+    --rr-accent-soft: #1e2748;
+    --rr-low: #ff9b91;
+    --rr-low-bg: #3a1614;
+    --rr-low-fill: #f04438;
+    --rr-warn: #f5c451;
+    --rr-warn-bg: #3a2a0a;
+    --rr-warn-fill: #f2b53a;
+    --rr-ok: #6fd69a;
+    --rr-ok-bg: #11301e;
+    --rr-ok-fill: #36c26f;
+    --rr-idle: #a7afbf;
+    --rr-idle-bg: #1d2431;
+    --rr-idle-fill: #5b6578;
+    --rr-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
   }
 }
 
+@theme inline {
+  --color-bg: var(--rr-bg);
+  --color-surface: var(--rr-surface);
+  --color-surface-2: var(--rr-surface-2);
+  --color-ink: var(--rr-ink);
+  --color-ink-2: var(--rr-ink-2);
+  --color-line: var(--rr-line);
+  --color-accent: var(--rr-accent);
+  --color-accent-ink: var(--rr-accent-ink);
+  --color-accent-soft: var(--rr-accent-soft);
+  --color-low: var(--rr-low);
+  --color-low-bg: var(--rr-low-bg);
+  --color-low-fill: var(--rr-low-fill);
+  --color-warn: var(--rr-warn);
+  --color-warn-bg: var(--rr-warn-bg);
+  --color-warn-fill: var(--rr-warn-fill);
+  --color-ok: var(--rr-ok);
+  --color-ok-bg: var(--rr-ok-bg);
+  --color-ok-fill: var(--rr-ok-fill);
+  --color-idle: var(--rr-idle);
+  --color-idle-bg: var(--rr-idle-bg);
+  --color-idle-fill: var(--rr-idle-fill);
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, sans-serif;
+
+  --radius-card: 1.25rem;
+  --radius-control: 0.875rem;
+  --shadow-card: var(--rr-shadow);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--rr-bg);
+  color: var(--rr-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem; /* 17px Grundschrift */
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+  letter-spacing: -0.01em;
+}
+
+/* Sichtbarer Fokus für Tastatur und Schaltersteuerung */
+:focus-visible {
+  outline: 3px solid var(--rr-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Zahlen: Space Grotesk mit Ziffern gleicher Breite (Spalten bleiben bündig) */
+.num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

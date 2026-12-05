@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": [
+    "fra1"
+  ],
+  "functions": {
+    "src/app/api/schedule/daily-check/route.ts": {
+      "experimentalTriggers": [
+        {
+          "type": "schedule/v1beta"
+        }
+      ],
+      "regions": [
+        "fra1"
+      ]
+    }
+  },
+  "schedules": {
+    "daily-check": {
+      "schedule": "0 7 * * *",
+      "timezone": "Europe/Zurich",
+      "function": "api/schedule/daily-check"
+    }
+  }
+}
