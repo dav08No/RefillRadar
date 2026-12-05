@@ -25,7 +25,7 @@ export type Database = {
           reorder_at_packs: number;
           shop_url: string | null;
           source_name: string | null;
-          source_type: Database["public"]["Enums"]["source_type"];
+          source_type: Database["public"]["Enums"]["source_type"] | null;
           tracking_mode: Database["public"]["Enums"]["tracking_mode"];
           unit: string;
           updated_at: string;
@@ -46,7 +46,7 @@ export type Database = {
           reorder_at_packs?: number;
           shop_url?: string | null;
           source_name?: string | null;
-          source_type?: Database["public"]["Enums"]["source_type"];
+          source_type?: Database["public"]["Enums"]["source_type"] | null;
           tracking_mode?: Database["public"]["Enums"]["tracking_mode"];
           unit?: string;
           updated_at?: string;

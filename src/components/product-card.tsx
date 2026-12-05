@@ -37,7 +37,7 @@ export function ProductCard({ product, view }: Props) {
       <Link
         href={`/produkte/${product.id}`}
         className={cx(
-          "flex flex-col gap-3 rounded-[var(--radius-card)] bg-surface p-4 shadow-[var(--shadow-card)]",
+          "flex h-full flex-col gap-3 rounded-[var(--radius-card)] bg-surface p-4 shadow-[var(--shadow-card)]",
           "border-2 border-transparent hover:border-line active:scale-[0.99] transition-transform",
           view.status === "low" && "border-low/40",
         )}
@@ -49,7 +49,7 @@ export function ProductCard({ product, view }: Props) {
           </div>
           <StatusBadge status={view.status} />
         </div>
-        <div className="flex items-baseline justify-between gap-3">
+        <div className="mt-auto flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
           <p className="num text-3xl font-bold leading-none">{headline}</p>
           {detail && <p className="text-right text-ink-2">{detail}</p>}
         </div>

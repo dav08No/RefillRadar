@@ -36,6 +36,10 @@ const num = (opts: { positive?: boolean; int?: boolean } = {}) =>
       ),
   );
 
+/** Leeres Feld = nicht angegeben */
+const optionalNum = (opts: { positive?: boolean; int?: boolean } = {}) =>
+  z.preprocess((v) => (typeof v === "string" && v.trim() === "" ? undefined : v), num(opts).optional());
+
 const optionalText = (max: number) =>
   z
     .string()
@@ -48,19 +52,25 @@ const productSchema = z
     name: z.string().trim().min(1, t.errors.required).max(120),
     category: z.enum(["medication", "catheter", "care"]),
     tracking_mode: z.enum(["daily", "packages"]),
-    unit: z.string().trim().min(1, t.errors.required).max(40),
-    pack_size: num({ positive: true }),
-    daily_usage: num().optional(),
-    reorder_at_packs: num({ int: true }).optional(),
-    stock: num().optional(),
-    source_type: z.enum(["pharmacy", "online"]),
+    // Details (optional)
+    unit: optionalText(40),
+    pack_size: optionalNum({ positive: true }),
+    daily_usage: optionalNum(),
+    reorder_at_packs: optionalNum({ int: true }),
+    stock: optionalNum(),
+    source_type: z.preprocess((v) => (v === "" ? undefined : v), z.enum(["pharmacy", "online"]).optional()),
     source_name: optionalText(120),
     shop_url: optionalText(500).refine((u) => u === null || /^https?:\/\/\S+$/i.test(u), t.errors.url),
     note: optionalText(2000),
   })
   .superRefine((v, ctx) => {
-    if (v.tracking_mode === "daily" && v.daily_usage === undefined)
-      ctx.addIssue({ code: "custom", path: ["daily_usage"], message: t.errors.required });
+    if (v.tracking_mode === "daily") {
+      // Tagesmodus braucht Verbrauch und Packungsgrösse (für «+ 1 Packung»)
+      if (v.daily_usage === undefined)
+        ctx.addIssue({ code: "custom", path: ["daily_usage"], message: t.errors.required });
+      if (v.pack_size === undefined)
+        ctx.addIssue({ code: "custom", path: ["pack_size"], message: t.errors.required });
+    }
   });
 
 function fieldErrors(error: z.ZodError): Record<string, string> {
@@ -83,7 +93,7 @@ function readForm(formData: FormData) {
     category: get("category"),
     tracking_mode: mode,
     unit: get("unit") ?? "",
-    pack_size: get("pack_size") ?? "",
+    pack_size: get("pack_size"),
     daily_usage: mode === "daily" ? get("daily_usage") : undefined,
     reorder_at_packs: mode === "packages" ? get("reorder_at_packs") : undefined,
     stock: get("stock"),
@@ -105,11 +115,11 @@ export async function saveProduct(_prev: FormState, formData: FormData): Promise
     name: v.name,
     category: v.category,
     tracking_mode: v.tracking_mode,
-    unit: v.unit,
-    pack_size: v.pack_size,
+    unit: v.unit ?? "Stück",
+    pack_size: v.pack_size ?? 1,
     daily_usage: v.tracking_mode === "daily" ? (v.daily_usage ?? 0) : 0,
     reorder_at_packs: v.tracking_mode === "packages" ? (v.reorder_at_packs ?? 1) : 1,
-    source_type: v.source_type,
+    source_type: v.source_type ?? null,
     source_name: v.source_name,
     shop_url: v.shop_url,
     note: v.note,

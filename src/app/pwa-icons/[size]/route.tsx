@@ -20,16 +20,16 @@ export async function GET(request: Request, { params }: RouteContext<"/pwa-icons
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: full ? "#2440b8" : "transparent",
+          background: full ? "#0d5c66" : "transparent",
         }}
       >
         <svg width={mark} height={mark} viewBox="0 0 32 32">
-          <circle cx="16" cy="16" r="15" fill="#2440b8" />
+          <circle cx="16" cy="16" r="15" fill="#0d5c66" />
           <circle cx="16" cy="16" r="10" fill="none" stroke="#ffffff" strokeOpacity="0.35" strokeWidth="1.5" />
           <circle cx="16" cy="16" r="5" fill="none" stroke="#ffffff" strokeOpacity="0.35" strokeWidth="1.5" />
           <path d="M16 16 L16 1 A15 15 0 0 1 29.4 9.2 Z" fill="#ffffff" fillOpacity="0.28" />
           <path d="M16 16 L16 1" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" />
-          <circle cx="22.5" cy="9" r="2.6" fill="#e8a317" stroke="#ffffff" strokeWidth="1.2" />
+          <circle cx="22.5" cy="9" r="2.6" fill="#f0a92b" stroke="#ffffff" strokeWidth="1.2" />
         </svg>
       </div>
     ),

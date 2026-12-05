@@ -2,66 +2,78 @@
 
 /* ==========================================================================
    RefillRadar Design Tokens – Quelle der Wahrheit. Siehe DESIGN.md.
-   Konzept: ruhige, kühle Neutraltöne; ein tiefes «Signalblau» als Marke;
-   die Ampel ist die einzige laute Farbe und immer mit Form + Text gepaart.
+   Konzept: ruhige Neutraltöne mit leichtem Salbei-Stich; tiefes Petrol als
+   Marke (persönlich statt klinisch); die Ampel ist die einzige laute Farbe
+   und immer mit Form + Text gepaart.
    ========================================================================== */
 :root {
   color-scheme: light;
 
   /* Flächen & Text */
-  --rr-bg: #f2f4f7;
+  --rr-bg: #eef2f1;
   --rr-surface: #ffffff;
-  --rr-surface-2: #e8ebf1;
-  --rr-ink: #10172a;
-  --rr-ink-2: #4b5468;
-  --rr-line: #d5dae3;
+  --rr-surface-2: #e2e9e7;
+  --rr-ink: #10201d;
+  --rr-ink-2: #485955;
+  --rr-line: #d0dad7;
 
-  /* Marke */
-  --rr-accent: #2440b8;
+  /* Marke: Petrol */
+  --rr-accent: #0d5c66;
   --rr-accent-ink: #ffffff;
-  --rr-accent-soft: #e4e9fb;
+  --rr-accent-soft: #d8ecec;
+  /* Dunkle Markenfläche (Seitenleiste, Login) */
+  --rr-brand: #0a3a41;
+  --rr-brand-2: #0f4a52;
+  --rr-brand-ink: #e3f1f0;
+  --rr-brand-ink-2: #9fc3c1;
+  --rr-ping: #f0a92b;
 
   /* Ampel: Text auf Hintergrund (Kontrast >= 4.5:1) und Füllfarbe für Balken */
   --rr-low: #b42318;
-  --rr-low-bg: #fdecea;
+  --rr-low-bg: #fdeceb;
   --rr-low-fill: #d92d20;
   --rr-warn: #7a4300;
-  --rr-warn-bg: #fff2d1;
-  --rr-warn-fill: #e8a317;
-  --rr-ok: #136b3a;
-  --rr-ok-bg: #e2f3e8;
-  --rr-ok-fill: #1f9d55;
-  --rr-idle: #4b5468;
-  --rr-idle-bg: #e8ebf1;
-  --rr-idle-fill: #9aa3b5;
+  --rr-warn-bg: #fff1cf;
+  --rr-warn-fill: #e5a11b;
+  --rr-ok: #1a6b35;
+  --rr-ok-bg: #e1f2e5;
+  --rr-ok-fill: #2b9a52;
+  --rr-idle: #485955;
+  --rr-idle-bg: #e2e9e7;
+  --rr-idle-fill: #98a8a4;
 
-  --rr-shadow: 0 1px 2px rgb(16 23 42 / 0.06), 0 4px 16px rgb(16 23 42 / 0.05);
+  --rr-shadow: 0 1px 2px rgb(16 32 29 / 0.06), 0 6px 20px rgb(16 32 29 / 0.05);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --rr-bg: #0b0f17;
-    --rr-surface: #141a25;
-    --rr-surface-2: #1d2431;
-    --rr-ink: #edf0f6;
-    --rr-ink-2: #a7afbf;
-    --rr-line: #2a3242;
-    --rr-accent: #93a8ff;
-    --rr-accent-ink: #0b0f17;
-    --rr-accent-soft: #1e2748;
+    --rr-bg: #0b1514;
+    --rr-surface: #12201e;
+    --rr-surface-2: #1a2c29;
+    --rr-ink: #e6efed;
+    --rr-ink-2: #a1b3af;
+    --rr-line: #253836;
+    --rr-accent: #6cc6cc;
+    --rr-accent-ink: #062022;
+    --rr-accent-soft: #123336;
+    --rr-brand: #08292d;
+    --rr-brand-2: #0d3539;
+    --rr-brand-ink: #dceeed;
+    --rr-brand-ink-2: #8fb5b2;
+    --rr-ping: #f2b53a;
     --rr-low: #ff9b91;
     --rr-low-bg: #3a1614;
     --rr-low-fill: #f04438;
     --rr-warn: #f5c451;
-    --rr-warn-bg: #3a2a0a;
+    --rr-warn-bg: #36280b;
     --rr-warn-fill: #f2b53a;
-    --rr-ok: #6fd69a;
-    --rr-ok-bg: #11301e;
-    --rr-ok-fill: #36c26f;
-    --rr-idle: #a7afbf;
-    --rr-idle-bg: #1d2431;
-    --rr-idle-fill: #5b6578;
+    --rr-ok: #78d69a;
+    --rr-ok-bg: #11301d;
+    --rr-ok-fill: #3cbf6a;
+    --rr-idle: #a1b3af;
+    --rr-idle-bg: #1a2c29;
+    --rr-idle-fill: #566a66;
     --rr-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
   }
 }
@@ -76,6 +88,11 @@
   --color-accent: var(--rr-accent);
   --color-accent-ink: var(--rr-accent-ink);
   --color-accent-soft: var(--rr-accent-soft);
+  --color-brand: var(--rr-brand);
+  --color-brand-2: var(--rr-brand-2);
+  --color-brand-ink: var(--rr-brand-ink);
+  --color-brand-ink-2: var(--rr-brand-ink-2);
+  --color-ping: var(--rr-ping);
   --color-low: var(--rr-low);
   --color-low-bg: var(--rr-low-bg);
   --color-low-fill: var(--rr-low-fill);
@@ -116,6 +133,17 @@ h3 {
   font-family: var(--font-display);
   text-wrap: balance;
   letter-spacing: -0.01em;
+}
+
+/* Aufklappbare «Details» */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] > summary .rr-chevron {
+  transform: rotate(180deg);
 }
 
 /* Sichtbarer Fokus für Tastatur und Schaltersteuerung */

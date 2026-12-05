@@ -59,6 +59,8 @@ try {
   await page.fill("#pack_size", "30");
   await page.fill("#daily_usage", "6");
   await page.fill("#stock", "40");
+  check("Details sind zu Beginn zugeklappt", !(await page.isVisible("#shop_url")));
+  await page.click("summary");
   await page.fill("#shop_url", "https://example.com/shop");
   await page.screenshot({ path: OUT + "03-form.png", fullPage: true });
   await page.click("button[type=submit]");
@@ -96,8 +98,7 @@ try {
   await page.fill("#name", "Wundsalbe");
   await page.check("input[name=category][value=care]");
   await page.check("input[name=tracking_mode][value=packages]");
-  await page.fill("#pack_size", "1");
-  await page.fill("#stock", "3");
+  await page.fill("#stock", "3"); // nur Pflichtfelder, Details bleiben leer
   await page.click("button[type=submit]");
   await page.waitForURL(/\/produkte\/[0-9a-f-]{36}$/, { timeout: 15000 });
   const salbeUrl = page.url();
@@ -155,8 +156,12 @@ try {
   await page.screenshot({ path: OUT + "09-detail-dark.png", fullPage: true });
   await page.emulateMedia({ colorScheme: "light" });
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto(BASE + "/");
-  await page.screenshot({ path: OUT + "10-desktop.png" });
+  for (const [name, path] of [["10-desktop-overview", "/"], ["11-desktop-detail", detailUrl.replace(BASE, "")], ["12-desktop-new", "/produkte/neu"], ["13-desktop-settings", "/einstellungen"]]) {
+    await page.goto(BASE + path);
+    await page.screenshot({ path: OUT + name + ".png", fullPage: true });
+  }
+  const forms = await page.goto(BASE + detailUrl.replace(BASE, "")).then(() => page.locator("#count-qty").count());
+  check("Bestandsformular nur einmal im DOM", forms === 1, String(forms));
 
   // 16. Horizontaler Scroll auf 360px
   await page.setViewportSize({ width: 360, height: 780 });

@@ -9,9 +9,9 @@ export default async function EditProductPage({ params }: PageProps<"/produkte/[
   const { id } = await params;
   const { product } = await getProductOr404(id);
   return (
-    <>
+    <div className="w-full max-w-3xl">
       <PageHeader title={t.product.editTitle} back={`/produkte/${id}`} />
       <ProductForm product={product} />
-    </>
+    </div>
   );
 }
